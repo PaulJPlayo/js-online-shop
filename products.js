@@ -1,18 +1,32 @@
 export let products = [];
 
+const techCategories = new Map([
+  ["laptops", "Laptops"],
+  ["smartphones", "Smartphones"],
+  ["tablets", "Tablets"],
+  ["mobile-accessories", "Mobile Accessories"]
+]);
+
 export async function loadProducts(onError) {
   try {
-    const response = await fetch("https://dummyjson.com/products");
-    if (!response.ok) {
-      throw new Error(`Catalog request failed: ${response.status}`);
+    const [originalResponse, liveResponse] = await Promise.all([
+      fetch(new URL("./original-products.json", import.meta.url)),
+      fetch("https://dummyjson.com/products?limit=0")
+    ]);
+    if (!originalResponse.ok || !liveResponse.ok) {
+      throw new Error("Catalog request failed");
     }
 
-    const data = await response.json();
-    if (!Array.isArray(data?.products)) {
+    const [originalProducts, data] = await Promise.all([
+      originalResponse.json(),
+      liveResponse.json()
+    ]);
+    if (!Array.isArray(originalProducts) || !Array.isArray(data?.products)) {
       throw new Error("Invalid product catalog");
     }
 
-    products = data.products.map((product) => {
+    const liveProducts = [];
+    for (const product of data.products) {
       if (!Number.isInteger(product?.id) ||
           typeof product.title !== "string" || !product.title.trim() ||
           typeof product.category !== "string" || !product.category.trim() ||
@@ -21,14 +35,27 @@ export async function loadProducts(onError) {
         throw new Error("Invalid product data");
       }
 
-      return {
+      const category = techCategories.get(product.category);
+      if (!category) {
+        continue;
+      }
+
+      liveProducts.push({
         id: product.id,
         productName: product.title,
         price: product.price,
-        category: product.category,
+        category,
         inStock: product.stock > 0
-      };
-    });
+      });
+    }
+
+    const combinedProducts = [...originalProducts, ...liveProducts];
+    const names = new Set(combinedProducts.map((product) => product.productName));
+    if (names.size !== combinedProducts.length) {
+      throw new Error("Duplicate product names");
+    }
+
+    products = combinedProducts;
   } catch {
     products = [];
     onError?.("We couldn't load the products. Please try again later.");

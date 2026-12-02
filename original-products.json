@@ -1,0 +1,30 @@
+[
+  {
+    "id": "o-tech-1",
+    "productName": "Apple Magic Keyboard with Touch ID (USB-C)",
+    "price": 149.00,
+    "category": "Computer Accessories",
+    "inStock": true
+  },
+  {
+    "id": "o-tech-2",
+    "productName": "Wireless Mouse",
+    "price": 29.99,
+    "category": "Computer Accessories",
+    "inStock": true
+  },
+  {
+    "id": "o-tech-3",
+    "productName": "USB-C Hub",
+    "price": 49.99,
+    "category": "Computer Accessories",
+    "inStock": false
+  },
+  {
+    "id": "o-tech-4",
+    "productName": "Portable SSD",
+    "price": 89.99,
+    "category": "Storage",
+    "inStock": true
+  }
+]
