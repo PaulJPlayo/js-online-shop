@@ -70,13 +70,16 @@
     </section>
     <section id="shop" aria-labelledby="shop-heading">
       <h2 id="shop-heading">Shop</h2>
+      <p id="catalog-status" role="status"></p>
       <div id="category-filters"></div>
       <div id="product-grid"></div>
       <p id="error-message" aria-live="polite"></p>
     </section>
     <section id="cart" aria-labelledby="cart-heading">
-      <h2 id="cart-heading">Cart</h2>
-      <p>Your cart is empty.</p>
+      <h2 id="cart-heading" tabindex="-1">Cart</h2>
+      <p id="cart-empty">Your cart is empty.</p>
+      <ul id="cart-items" hidden></ul>
+      <p role="status">Total: <span id="cart-total">$0.00</span></p>
     </section>
   </main>
 </body>
